@@ -1,21 +1,21 @@
 name: baseline
-# Public-repo copy of the estate baseline (klandstudio/hq/.github/actions): public repos
-# cannot use a private repo's actions, so the two checks are inlined here.
 on:
   pull_request:
+    types: [opened, synchronize, reopened]
 permissions:
   contents: read
 concurrency:
   group: baseline-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
-  secrets:
+  baseline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: {ref: "${{ github.event.pull_request.head.sha }}", fetch-depth: 0, persist-credentials: false}
-      - env:
+      - name: secrets
+        env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
@@ -28,13 +28,9 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           cfg=(); [ -f .gitleaks.toml ] && cfg=(--config .gitleaks.toml)
           "$RUNNER_TEMP/gitleaks" git . --no-banner --redact --exit-code 1 --log-opts="$BASE..HEAD" "${cfg[@]}"
-  lint:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with: {ref: "${{ github.event.pull_request.head.sha }}", persist-credentials: false}
-      - run: |
+      - name: lint
+        if: ${{ !cancelled() }}
+        run: |
           set -euo pipefail
           git ls-files -z '*.sh' | xargs -0 -r shellcheck -S warning
           if git ls-files '*.py' | grep -q .; then pipx install --quiet ruff==0.6.9 >/dev/null; ruff check --isolated --select E9,F .; fi
