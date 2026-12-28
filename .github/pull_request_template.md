@@ -1,11 +1,13 @@
 Refs: <!-- #N, owner/repo#N or none -->
 
 Drafted-by: <!-- Your name or the actual agent, model and role -->
-After merge: <!-- Choose one sentence below. Replace the example with the actual open issue. -->
+After merge: <!-- Choose one instruction below. Use the actual open issue when work remains. -->
 <!--
-After merge: no dependencies, work is completed upon merge
-After merge: see Issue #104 for work necessary to complete this PR
+After merge: Verify the approved result on the target and record the evidence.
+After merge: Immediately start the approved work in #104 and verify the result.
 For another repository, use owner/repo#N in place of #104.
+Use the issue form whenever the approved objective needs further work,
+even when the diff only records a plan.
 -->
 
 <!-- Reference issues without automatic closing keywords. Close with an evidence record.
@@ -19,10 +21,12 @@ Identify the executor if different from the drafter. -->
 
 ## Verification
 
-<!-- Cite the revision, commands, results and anything left unverified. -->
+<!-- Cite the revision, commands, results and anything left unverified, each with the open issue that holds it. -->
 
-## Production action
+## Delivery
 
-<!-- Say whether any production action is requested. If so, identify the
-source revision, affected systems, executor, approval, risks, rollback and
-live acceptance checks. Link outstanding activation or verification above. -->
+<!-- Who will detect the merge, including an owner merge? Name the executor,
+first action on landing, target, success check and evidence location.
+For production, identify the source revision, approval, required privileges,
+risks, rollback and live acceptance checks. If blocked, identify the exact
+dependency, next actor and next check. -->
