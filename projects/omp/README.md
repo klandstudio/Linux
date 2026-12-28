@@ -4,8 +4,7 @@ Notes on running [OMP](https://github.com/klandstudio/omp) as a CLI coding agent
 on Linux Mint 22.3, specifically on **free hosted model tiers that need no
 credit card**, and on a failure mode that cost real time to diagnose.
 
-Overseeing notes for this install live in the private `klandstudio/hq` repo at
-`agents/omp.md`. This document carries the parts that are safe to publish.
+Overseeing notes for this install are kept privately. This document carries the parts that are safe to publish.
 
 ## The failure mode worth reading
 
